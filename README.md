@@ -1,18 +1,18 @@
 # AI Resume Assistant using Endee Vector Database
 
-## 📌 Overview
+## Overview
 This project is an AI-powered Resume Assistant that uses the Endee vector database to enable semantic search and Retrieval-Augmented Generation (RAG).
 
 Users can upload their resume text and query their resume to receive intelligent responses. The assistant chunk parses the resume, embeds the data, stores it in Endee, and retrieves the most relevant context when a question is asked.
 
-## 🚀 Features
+## Features
 - Semantic search using vector embeddings
 - RAG-based question answering
 - Fast retrieval using Endee
 - Simple and clean UI (HTML/JS)
 - Modular Node.js / Express backend
 
-## 🏗️ System Design
+## System Design
 1. Input resume text via the UI or `POST /api/upload`.
 2. Backend splits text into manageable chunks.
 3. Backend converts chunks into embeddings (using Google Gemini or a 768-dim mock).
@@ -21,14 +21,14 @@ Users can upload their resume text and query their resume to receive intelligent
 6. Retrieve relevant chunks from Endee using cosine similarity.
 7. Generate response using an LLM (Google Gemini) with the retrieved context.
 
-## 🧠 Use of Endee
+## Use of Endee
 Endee is used as the high-performance vector database to:
 - Store embeddings (1536 dimensions vector).
 - Store text payloads alongside vectors.
 - Perform high-speed similarity search using cosine distance metric.
 - Retrieve highly relevant context chunks to build the prompt for RAG.
 
-## ⚙️ Setup Instructions
+## Setup Instructions
 
 ### 1. Prerequisites
 - [Docker & Docker Compose](https://docs.docker.com/get-docker/) installed.
@@ -67,7 +67,7 @@ Open your browser and navigate to:
 
 ---
 
-## 📌 Example API Queries
+## Example API Queries
 
 ### 1. Upload Resume Data
 ```bash
@@ -85,7 +85,7 @@ curl -X POST http://localhost:3000/api/query \
 
 ---
 
-## 📂 Tech Stack
+## Tech Stack
 - **Backend:** Node.js, Express
 - **Vector DB:** Endee Vector DB
 - **LLM/Embeddings:** Google Gemini (or default mock implementation)
