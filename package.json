@@ -1,0 +1,32 @@
+{
+  "name": "ai-resume-assistant",
+  "version": "1.0.0",
+  "description": "AI-powered Resume Assistant that uses the Endee vector database to enable semantic search and Retrieval-Augmented Generation (RAG).",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "keywords": [
+    "ai",
+    "resume",
+    "RAG",
+    "endee",
+    "vector-database"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.6.8",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "msgpack-lite": "^0.1.26",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^4.53.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

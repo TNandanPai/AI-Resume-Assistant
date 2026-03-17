@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Assistant</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-cream: #FDFBF7;
+            --bg-gradient: linear-gradient(135deg, #FDFBF7 0%, #F4EFEB 100%);
+            --container-bg: rgba(255, 255, 255, 0.95);
+            --primary-green: #88C287;
+            --primary-gradient: linear-gradient(135deg, #99D498 0%, #76AC75 100%);
+            --primary-hover: linear-gradient(135deg, #81C580 0%, #639662 100%);
+            --text-dark: #2A3629;
+            --text-muted: #6B7B6B;
+            --border-light: rgba(136, 194, 135, 0.2);
+            --shadow-float: 0 20px 40px -10px rgba(100, 115, 100, 0.15), 0 0 20px rgba(255,255,255,0.8) inset;
+            --shadow-subtle: 0 8px 16px -4px rgba(100, 115, 100, 0.08);
+            --focus-ring: rgba(136, 194, 135, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            /* Optional noise overlay for ultra-premium texture */
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.03"/%3E%3C/svg%3E');
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: var(--container-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 50px 60px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-float);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transform: translateY(0);
+            animation: floatUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-dark);
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #1A2419 0%, #465E45 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+            margin-bottom: 45px;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: var(--text-dark);
+            margin-bottom: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 24px;
+            background: var(--primary-gradient);
+            border-radius: 4px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: var(--shadow-subtle);
+            margin-bottom: 35px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(100, 115, 100, 0.12);
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 16px;
+            background-color: rgba(250, 252, 250, 0.8);
+            color: var(--text-dark);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02) inset;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        input[type="text"] {
+            margin-bottom: 20px;
+        }
+
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 4px var(--focus-ring), 0 4px 12px rgba(136, 194, 135, 0.15);
+            background-color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        textarea::placeholder, input[type="text"]::placeholder {
+            color: #A9BCA8;
+            font-weight: 300;
+        }
+
+        button {
+            padding: 14px 28px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 6px 16px rgba(136, 194, 135, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-20deg);
+            transition: 0.5s;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(136, 194, 135, 0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+
+        button:hover::after {
+            left: 150%;
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 8px rgba(136, 194, 135, 0.3);
+        }
+
+        button:disabled {
+            background: #D4DFD4;
+            color: #92A692;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .status {
+            margin-top: 16px;
+            font-weight: 500;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success { color: #3A8339; }
+        .error { color: #D35050; }
+
+        .chat-container {
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 24px;
+            background: #FFFFFF;
+            min-height: 180px;
+            margin-bottom: 24px;
+            line-height: 1.7;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02) inset;
+        }
+
+        .response {
+            background: var(--bg-cream);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-green);
+            margin-top: 16px;
+            white-space: pre-wrap;
+            color: var(--text-dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            font-weight: 400;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(136, 194, 135, 0.3), transparent);
+            margin: 45px 0;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .container { padding: 30px 20px; border-radius: 16px; }
+            h1 { font-size: 28px; }
+            .section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📄 AI Resume Assistant</h1>
+    <div class="subtitle">Powered by Endee Vector DB & Semantic Search</div>
+
+    <!-- Step 1: Upload Resume -->
+    <div class="section">
+        <h2>1. Upload Resume Data</h2>
+        <textarea id="resumeText" placeholder="Paste your resume content here..."></textarea>
+        <button id="uploadBtn" onclick="uploadResume()">Process & Store Resume</button>
+        <div id="uploadStatus" class="status"></div>
+    </div>
+
+    <hr>
+
+    <!-- Step 2: Ask Questions -->
+    <div class="section">
+        <h2>2. Ask the Assistant</h2>
+        <div class="chat-container">
+            <div id="chatOutput">
+                <em>Upload a resume first, then ask questions like: "What are my skills?" or "Summarize my experience".</em>
+            </div>
+        </div>
+        
+        <input type="text" id="questionInput" placeholder="Type your question here...">
+        <button id="askBtn" onclick="askQuestion()">Ask Question</button>
+        <div id="askStatus" class="status error"></div>
+    </div>
+</div>
+
+<script>
+    async function uploadResume() {
+        const text = document.getElementById('resumeText').value;
+        const statusEl = document.getElementById('uploadStatus');
+        const btn = document.getElementById('uploadBtn');
+
+        if (!text.trim()) {
+            statusEl.textContent = 'Please paste some text first.';
+            statusEl.className = 'status error';
+            return;
+        }
+
+        btn.disabled = true;
+        statusEl.textContent = 'Processing and generating embeddings...';
+        statusEl.className = 'status';
+
+        try {
+            const response = await fetch('/api/upload', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                statusEl.textContent = `✅ ${data.message} (Stored ${data.chunksProcessed} chunks in Endee)`;
+                statusEl.className = 'status success';
+            } else {
+                statusEl.textContent = `❌ Error: ${data.error}`;
+                statusEl.className = 'status error';
+            }
+        } catch (error) {
+            statusEl.textContent = `❌ Failed to connect to server.`;
+            statusEl.className = 'status error';
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    async function askQuestion() {
+        const query = document.getElementById('questionInput').value;
+        const statusEl = document.getElementById('askStatus');
+        const chatOutput = document.getElementById('chatOutput');
+        const btn = document.getElementById('askBtn');
+
+        if (!query.trim()) {
+            statusEl.textContent = 'Please enter a question.';
+            return;
+        }
+
+        btn.disabled = true;
+        statusEl.textContent = '';
+        chatOutput.innerHTML = `<strong>You:</strong> ${query}<br><br><em>Thinking... retrieving from Endee...</em>`;
+
+        try {
+            const response = await fetch('/api/query', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                chatOutput.innerHTML = `
+                    <strong>You:</strong> ${query}<br>
+                    <div class="response"><strong>AI Assistant:</strong><br>${data.answer}</div>
+                `;
+            } else {
+                chatOutput.innerHTML = `<strong>You:</strong> ${query}<br><div class="response error">Error: ${data.error}</div>`;
+            }
+        } catch (error) {
+            chatOutput.innerHTML = `<strong>You:</strong> ${query}<br><div class="response error">Failed to get response from server.</div>`;
+        } finally {
+            btn.disabled = false;
+        }
+    }
+</script>
+
+</body>
+</html>

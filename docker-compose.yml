@@ -1,0 +1,17 @@
+services:
+  endee-server:
+    image: endeeio/endee-server:latest
+    container_name: endee-server
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    ulimits:
+      nofile:
+        soft: 100000
+        hard: 100000
+    volumes:
+      - endee-data:/data
+
+volumes:
+  # Leaving this empty means Docker will use the default local storage driver.
+  endee-data:
