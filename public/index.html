@@ -8,18 +8,21 @@
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
         :root {
-            --bg-cream: #FDFBF7;
-            --bg-gradient: linear-gradient(135deg, #FDFBF7 0%, #F4EFEB 100%);
-            --container-bg: rgba(255, 255, 255, 0.95);
-            --primary-green: #88C287;
-            --primary-gradient: linear-gradient(135deg, #99D498 0%, #76AC75 100%);
-            --primary-hover: linear-gradient(135deg, #81C580 0%, #639662 100%);
-            --text-dark: #2A3629;
-            --text-muted: #6B7B6B;
-            --border-light: rgba(136, 194, 135, 0.2);
-            --shadow-float: 0 20px 40px -10px rgba(100, 115, 100, 0.15), 0 0 20px rgba(255,255,255,0.8) inset;
-            --shadow-subtle: 0 8px 16px -4px rgba(100, 115, 100, 0.08);
-            --focus-ring: rgba(136, 194, 135, 0.4);
+            /* Cream & Light Green Theme */
+            --bg-color: #fcfaf8; 
+            --container-bg: rgba(255, 255, 255, 0.7);
+            --primary-color: #4ade80; 
+            --primary-gradient: linear-gradient(135deg, #86efac 0%, #22c55e 100%);
+            --primary-hover: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+            --text-light: #1e293b; 
+            --text-muted: #64748b;
+            --border-glass: rgba(255, 255, 255, 0.8);
+            --shadow-float: 0 25px 50px -12px rgba(0, 0, 0, 0.08), 0 0 20px rgba(255, 255, 255, 0.4) inset;
+            --shadow-subtle: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+            --focus-ring: rgba(34, 197, 94, 0.3);
+            --chat-bg: rgba(255, 255, 255, 0.85);
+            --response-bg: rgba(241, 245, 249, 0.6);
+            --error: #ef4444;
         }
 
         * {
@@ -30,54 +33,76 @@
 
         body {
             font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-            background: var(--bg-gradient);
-            color: var(--text-dark);
+            background-color: var(--bg-color);
+            color: var(--text-light);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 40px 20px;
-            /* Optional noise overlay for ultra-premium texture */
             position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Glowing Orbs */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: floatOrb 15s infinite alternate ease-in-out;
         }
 
         body::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.03"/%3E%3C/svg%3E');
-            pointer-events: none;
-            z-index: -1;
+            background: radial-gradient(circle, rgba(134,239,172,0.8) 0%, transparent 70%); /* Light green glow */
+            top: -200px;
+            left: -200px;
         }
 
+        body::after {
+            background: radial-gradient(circle, rgba(253,230,138,0.7) 0%, transparent 70%); /* Warm cream glow */
+            bottom: -200px;
+            right: -200px;
+            animation-delay: -7.5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        /* Glassmorphism Container */
         .container {
             max-width: 850px;
             width: 100%;
             background: var(--container-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
             padding: 50px 60px;
             border-radius: 24px;
             box-shadow: var(--shadow-float);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--border-glass);
             transform: translateY(0);
-            animation: floatUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            animation: containerEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             opacity: 0;
         }
 
-        @keyframes floatUp {
-            0% { transform: translateY(30px); opacity: 0; }
-            100% { transform: translateY(0); opacity: 1; }
+        @keyframes containerEntrance {
+            0% { transform: translateY(40px) scale(0.98); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
         }
 
         h1 {
             text-align: center;
-            color: var(--text-dark);
-            font-size: 36px;
+            font-size: 38px;
             font-weight: 700;
             letter-spacing: -1px;
             margin-bottom: 8px;
-            background: linear-gradient(135deg, #1A2419 0%, #465E45 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -85,58 +110,59 @@
 
         .subtitle {
             text-align: center;
-            color: var(--text-muted);
-            font-size: 16px;
-            font-weight: 400;
-            letter-spacing: 0.2px;
+            color: #16a34a;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
             margin-bottom: 45px;
+            text-transform: uppercase;
         }
 
         h2 {
             font-size: 20px;
-            color: var(--text-dark);
+            color: var(--text-light);
             margin-bottom: 18px;
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         h2::before {
             content: '';
             display: block;
-            width: 8px;
-            height: 24px;
+            width: 10px;
+            height: 10px;
             background: var(--primary-gradient);
-            border-radius: 4px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
         }
 
         .section {
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.4);
             padding: 30px;
             border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.6);
+            border: 1px solid rgba(255,255,255,0.7);
             box-shadow: var(--shadow-subtle);
             margin-bottom: 35px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
         }
 
         .section:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px -6px rgba(100, 115, 100, 0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08), inset 0 0 0 2px rgba(255,255,255,0.5);
         }
 
         textarea, input[type="text"] {
             width: 100%;
             padding: 16px 20px;
-            border: 1px solid var(--border-light);
+            border: 1px solid rgba(203, 213, 225, 0.6);
             border-radius: 14px;
             font-family: inherit;
             font-size: 16px;
-            background-color: rgba(250, 252, 250, 0.8);
-            color: var(--text-dark);
+            background-color: rgba(255, 255, 255, 0.8);
+            color: var(--text-light);
             transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02) inset;
         }
 
         textarea {
@@ -152,14 +178,13 @@
 
         textarea:focus, input[type="text"]:focus {
             outline: none;
-            border-color: var(--primary-green);
-            box-shadow: 0 0 0 4px var(--focus-ring), 0 4px 12px rgba(136, 194, 135, 0.15);
-            background-color: #FFFFFF;
-            transform: translateY(-1px);
+            border-color: #22c55e;
+            box-shadow: 0 0 0 4px var(--focus-ring), 0 4px 12px rgba(34, 197, 94, 0.1);
+            background-color: #ffffff;
         }
 
         textarea::placeholder, input[type="text"]::placeholder {
-            color: #A9BCA8;
+            color: var(--text-muted);
             font-weight: 300;
         }
 
@@ -172,9 +197,9 @@
             cursor: pointer;
             font-size: 16px;
             font-weight: 600;
-            letter-spacing: 0.3px;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-            box-shadow: 0 6px 16px rgba(136, 194, 135, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+            letter-spacing: 0.5px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 16px -4px rgba(34, 197, 94, 0.4), inset 0 1px 0 rgba(255,255,255,0.4);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -186,15 +211,15 @@
             content: '';
             position: absolute;
             top: 0; left: -100%; width: 50%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
             transform: skewX(-20deg);
-            transition: 0.5s;
+            transition: left 0.6s ease;
         }
 
         button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 20px -5px rgba(34, 197, 94, 0.5);
             background: var(--primary-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(136, 194, 135, 0.4), inset 0 1px 0 rgba(255,255,255,0.3);
         }
 
         button:hover::after {
@@ -203,12 +228,12 @@
 
         button:active {
             transform: translateY(1px);
-            box-shadow: 0 2px 8px rgba(136, 194, 135, 0.3);
+            box-shadow: 0 5px 10px rgba(34, 197, 94, 0.3);
         }
 
         button:disabled {
-            background: #D4DFD4;
-            color: #92A692;
+            background: #e2e8f0;
+            color: #94a3b8;
             cursor: not-allowed;
             transform: none;
             box-shadow: none;
@@ -221,52 +246,78 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            animation: fadeIn 0.3s ease;
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
+            from { opacity: 0; transform: translateY(-10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .success { color: #3A8339; }
-        .error { color: #D35050; }
+        .success { color: #16a34a; }
+        .error { color: #ef4444; }
 
         .chat-container {
-            border: 1px solid var(--border-light);
+            border: 1px solid rgba(226, 232, 240, 0.8);
             border-radius: 16px;
             padding: 24px;
-            background: #FFFFFF;
+            background: var(--chat-bg);
             min-height: 180px;
             margin-bottom: 24px;
             line-height: 1.7;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.02) inset;
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.01);
         }
 
-        .response {
-            background: var(--bg-cream);
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 4px solid var(--primary-green);
-            margin-top: 16px;
+        #chatOutput {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .msg-placeholder {
+            color: var(--text-muted);
+            font-style: italic;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .msg-user {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 16px 16px 4px 16px;
+            align-self: flex-end;
+            max-width: 85%;
+            box-shadow: 0 6px 16px rgba(34, 197, 94, 0.25);
+            font-weight: 500;
+        }
+
+        .msg-ai {
+            background: var(--response-bg);
+            color: var(--text-light);
+            padding: 16px 20px;
+            border-radius: 16px 16px 16px 4px;
+            align-self: flex-start;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
             white-space: pre-wrap;
-            color: var(--text-dark);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-            font-weight: 400;
+            width: 100%;
         }
 
         hr {
             border: 0;
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(136, 194, 135, 0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(203, 213, 225, 0.5), transparent);
             margin: 45px 0;
         }
-        
+
         /* Mobile Responsiveness */
         @media (max-width: 600px) {
             .container { padding: 30px 20px; border-radius: 16px; }
             h1 { font-size: 28px; }
             .section { padding: 20px; }
+            .msg-user { max-width: 95%; }
         }
     </style>
 </head>
@@ -291,7 +342,7 @@
         <h2>2. Ask the Assistant</h2>
         <div class="chat-container">
             <div id="chatOutput">
-                <em>Upload a resume first, then ask questions like: "What are my skills?" or "Summarize my experience".</em>
+                <div class="msg-placeholder">Upload a resume first, then ask questions like: "What are my skills?" or "Summarize my experience".</div>
             </div>
         </div>
         
@@ -354,7 +405,18 @@
 
         btn.disabled = true;
         statusEl.textContent = '';
-        chatOutput.innerHTML = `<strong>You:</strong> ${query}<br><br><em>Thinking... retrieving from Endee...</em>`;
+        
+        // Remove placeholder if present
+        const placeholder = chatOutput.querySelector('.msg-placeholder');
+        if (placeholder) {
+            placeholder.remove();
+        }
+
+        // Add user message & loading state
+        chatOutput.innerHTML += `
+            <div class="msg-user">${query}</div>
+            <div class="msg-ai loading-ai"><em>Thinking... retrieving from Endee...</em></div>
+        `;
 
         try {
             const response = await fetch('/api/query', {
@@ -364,19 +426,28 @@
             });
 
             const data = await response.json();
+            
+            // Remove loading state
+            const loadingMsg = chatOutput.querySelector('.loading-ai:last-child');
+            if (loadingMsg) loadingMsg.remove();
 
             if (response.ok) {
-                chatOutput.innerHTML = `
-                    <strong>You:</strong> ${query}<br>
-                    <div class="response"><strong>AI Assistant:</strong><br>${data.answer}</div>
+                chatOutput.innerHTML += `
+                    <div class="msg-ai">${data.answer}</div>
                 `;
             } else {
-                chatOutput.innerHTML = `<strong>You:</strong> ${query}<br><div class="response error">Error: ${data.error}</div>`;
+                chatOutput.innerHTML += `<div class="msg-ai" style="color: var(--error);">Error: ${data.error}</div>`;
             }
         } catch (error) {
-            chatOutput.innerHTML = `<strong>You:</strong> ${query}<br><div class="response error">Failed to get response from server.</div>`;
+            const loadingMsg = chatOutput.querySelector('.loading-ai:last-child');
+            if (loadingMsg) loadingMsg.remove();
+            
+            chatOutput.innerHTML += `<div class="msg-ai" style="color: var(--error);">Failed to get response from server.</div>`;
         } finally {
             btn.disabled = false;
+            // Scroll to bottom
+            const container = document.querySelector('.chat-container');
+            container.scrollTop = container.scrollHeight;
         }
     }
 </script>
